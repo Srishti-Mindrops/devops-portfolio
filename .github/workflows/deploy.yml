@@ -29,5 +29,5 @@ jobs:
           ssh -i ~/.ssh/deploy_key "$EC2_USER@$EC2_HOST" << 'EOF'
             set -e
             cd /home/ubuntu/devops-portfolio
-            git pull --ff-only origin main
+            git pull origin main
           EOF
