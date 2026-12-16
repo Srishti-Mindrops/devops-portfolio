@@ -1,3 +1,4 @@
+
 name: Deploy Portfolio Website
 
 on:
@@ -33,6 +34,11 @@ jobs:
           format: table
           exit-code: '1'
           severity: CRITICAL,HIGH
+
+      - name: Scan Code using Semgrep
+        uses: semgrep/semgrep-action@v1
+        with:
+          config: p/default
 
       - name: Configure AWS Credentials
         uses: aws-actions/configure-aws-credentials@v6.3.2
