@@ -1,4 +1,3 @@
-
 name: Deploy Portfolio Website
 
 on:
@@ -25,9 +24,9 @@ jobs:
       - name: Deploy Website through SSM
         shell: bash
         run: |
-          INSTANCE_ID="i-06ccb3dbe507cfd27"
+          INSTANCE_ID="i-0000a8db60051fb5f"
 
-          PARAMETERS='{"commands":["set -e","cd /home/ubuntu/devops-portfolio","runuser -u ubuntu -- git -C /home/ubuntu/devops-portfolio pull --ff-only origin main","install -m 644 index.html style.css script.js /var/www/html/","nginx -t","systemctl reload nginx"]}'
+          PARAMETERS='{"commands":["set -e","cd /home/ubuntu/devops-portfolio","runuser -u ubuntu -- git -C /home/ubuntu/devops-portfolio pull --ff-only origin main","nginx -t","systemctl reload nginx"]}'
 
           COMMAND_ID=$(aws ssm send-command \
             --instance-ids "$INSTANCE_ID" \
